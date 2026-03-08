@@ -8,74 +8,68 @@ import androidx.cardview.widget.CardView;
 
 public class HomePageActivity extends AppCompatActivity {
 
-    CardView cardWeather; // Existing Weather card
-    CardView cardMandi;   // Existing Mandi Prices card
-    CardView cardSchemes; // Government Schemes card
+    CardView cardWeather;
+    CardView cardMandi;
+    CardView cardFarmingTools; // ✅ Farming Tools hub
     CardView cardHowToUse;
-    CardView cardVoiceAssistant; // ✅ IMPROVEMENT: Added the Voice Assistant card
+    CardView cardVoiceAssistant;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home_page);
 
-        // Initialize existing Weather card
+        // Weather card
         cardWeather = findViewById(R.id.cardWeather);
         cardWeather.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(HomePageActivity.this, WeatherActivity.class);
-                startActivity(intent);
+                startActivity(new Intent(HomePageActivity.this, WeatherActivity.class));
             }
         });
 
-        // Initialize Mandi Prices card
+        // Mandi Prices card
         cardMandi = findViewById(R.id.cardMandi);
         cardMandi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(HomePageActivity.this, MandiPricesActivity.class);
-                startActivity(intent);
+                startActivity(new Intent(HomePageActivity.this, MandiPricesActivity.class));
             }
         });
 
-        // Initialize Government Schemes card
-        cardSchemes = findViewById(R.id.cardSchemes);
-        cardSchemes.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(HomePageActivity.this, GovernmentSchemesActivity.class);
-                startActivity(intent);
-            }
-        });
-
-        // Initialize Detect Disease card
+        // Detect Disease card
         CardView cardDetectDisease = findViewById(R.id.cardDetectDisease);
         cardDetectDisease.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(HomePageActivity.this, DetectDiseaseActivity.class);
-                startActivity(intent);
+                startActivity(new Intent(HomePageActivity.this, DetectDiseaseActivity.class));
             }
         });
 
-        // Initialize the How to Use card
+        // How to Use card
         cardHowToUse = findViewById(R.id.cardHowToUse);
         cardHowToUse.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(HomePageActivity.this, HowToUseActivity.class);
-                startActivity(intent);
+                startActivity(new Intent(HomePageActivity.this, HowToUseActivity.class));
             }
         });
 
-        // ✅ IMPROVEMENT: Initialize the Voice Assistant card and set its click listener
+        // Voice Assistant card
         cardVoiceAssistant = findViewById(R.id.cardVoiceAssistant);
         cardVoiceAssistant.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(HomePageActivity.this, VoiceAssistantActivity.class);
-                startActivity(intent);
+                startActivity(new Intent(HomePageActivity.this, VoiceAssistantActivity.class));
+            }
+        });
+
+        // ✅ Farming Tools card — launches FarmingToolsActivity hub
+        cardFarmingTools = findViewById(R.id.cardFarmingTools);
+        cardFarmingTools.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(HomePageActivity.this, FarmingToolsActivity.class));
             }
         });
     }

@@ -606,4 +606,53 @@
         <item>Tomato</item>
     </string-array>
 
+    <!-- ===== Farming Tools Strings ===== -->
+    <!-- Hub Screen -->
+    <string name="farming_tools_title">Farming Tools / खेती उपकरण</string>
+
+    <!-- Tool Names -->
+    <string name="tool_fertilizer_en">Fertilizer Calculator</string>
+    <string name="tool_fertilizer_hi">उर्वरक कैलकुलेटर</string>
+    <string name="tool_yield_en">Yield Estimator</string>
+    <string name="tool_yield_hi">उपज अनुमानक</string>
+    <string name="tool_irrigation_en">Irrigation Planner</string>
+    <string name="tool_irrigation_hi">सिंचाई योजनाकार</string>
+    <string name="tool_cost_en">Cost Calculator</string>
+    <string name="tool_cost_hi">लागत कैलकुलेटर</string>
+
+    <!-- Common Inputs -->
+    <string name="label_crop_type">Crop Type / फसल का प्रकार</string>
+    <string name="hint_select_crop">Select Crop / फसल चुनें</string>
+    <string name="label_land_area">Land Area (acres) / भूमि क्षेत्र (एकड़)</string>
+    <string name="hint_enter_area">Enter area in acres</string>
+
+    <!-- Buttons -->
+    <string name="btn_calculate">Calculate / गणना करें</string>
+    <string name="btn_estimate">Estimate / अनुमान लगाएं</string>
+    <string name="btn_go_back">Go Back / वापस जाएं</string>
+    <string name="btn_share_result">Share Result / परिणाम साझा करें</string>
+
+    <!-- Fertilizer Calculator Screen -->
+    <string name="fertilizer_calculator_title">Fertilizer Calculator</string>
+
+    <!-- Yield Estimator Screen -->
+    <string name="yield_estimator_title">Yield Estimator</string>
+
+    <!-- Coming Soon -->
+    <string name="coming_soon_title">Coming Soon</string>
+    <string name="coming_soon_subtitle">This tool is under development / यह उपकरण विकास में है</string>
+
+    <!-- Validation -->
+    <string name="error_fill_fields">Please fill all fields / कृपया सभी फ़ील्ड भरें</string>
+
+    <!-- Result Labels -->
+    <string name="result_recommended_fertilizer">Recommended Fertilizer / अनुशंसित उर्वरक</string>
+    <string name="result_nitrogen">Nitrogen (N) / नाइट्रोजन</string>
+    <string name="result_phosphorus">Phosphorus (P) / फॉस्फोरस</string>
+    <string name="result_potassium">Potassium (K) / पोटेशियम</string>
+    <string name="result_total_for">Total for / कुल के लिए</string>
+    <string name="result_estimated_yield">Estimated Yield / अनुमानित उपज</string>
+    <string name="result_yield_per_acre">Yield per Acre / प्रति एकड़ उपज</string>
+    <string name="result_total_yield">Total Yield / कुल उपज</string>
+
 </resources>

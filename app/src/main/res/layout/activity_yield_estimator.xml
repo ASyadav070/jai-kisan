@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#E5E5D8"
+    android:fitsSystemWindows="true">
+
+    <!-- Pill toolbar — matches Mandi Prices pattern -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginTop="8dp"
+            app:cardCornerRadius="32dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp"
+            app:cardUseCompatPadding="true"
+            app:cardBackgroundColor="#E07854">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:title="Yield Estimator / उपज अनुमानक"
+                app:titleTextColor="#1A1A1A"
+                app:titleTextAppearance="@style/TextAppearance.ToolbarTitle"
+                app:navigationIcon="@drawable/ic_arrow_back_24"
+                app:navigationIconTint="#1A1A1A" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <!-- Title Row -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/yield_estimator_title"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="#212121"
+                        android:fontFamily="sans-serif"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentStart="true"
+                        android:layout_toStartOf="@+id/btn_close"
+                        android:layout_marginEnd="8dp" />
+
+                    <ImageButton
+                        android:id="@+id/btn_close"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/ic_close"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Close"
+                        app:tint="#757575"
+                        android:padding="6dp" />
+                </RelativeLayout>
+
+                <Space android:layout_height="20dp" android:layout_width="match_parent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_crop_type"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:fontFamily="sans-serif" />
+
+                <Space android:layout_height="8dp" android:layout_width="match_parent" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layout_crop_dropdown"
+                    style="@style/Widget.App.TextInputLayout.ExposedDropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_select_crop">
+                    <AutoCompleteTextView
+                        android:id="@+id/dropdown_crop"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textSize="14sp"
+                        android:textColor="#212121"
+                        android:fontFamily="sans-serif" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <Space android:layout_height="16dp" android:layout_width="match_parent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_land_area"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:fontFamily="sans-serif" />
+
+                <Space android:layout_height="8dp" android:layout_width="match_parent" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layout_area_input"
+                    style="@style/Widget.App.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_enter_area">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_area"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <Space android:layout_height="20dp" android:layout_width="match_parent" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_estimate"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="@string/btn_estimate"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif"
+                    app:backgroundTint="#1565C0"
+                    app:cornerRadius="50dp"
+                    app:rippleColor="#0D47A1" />
+
+                <!-- Result Section -->
+                <LinearLayout
+                    android:id="@+id/result_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="20dp"
+                    android:background="#E3F2FD"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/result_estimated_yield"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#1565C0"
+                        android:fontFamily="sans-serif"
+                        android:layout_marginBottom="12dp" />
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="6dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:text="@string/result_yield_per_acre" android:textSize="14sp" android:textColor="#424242" android:fontFamily="sans-serif" />
+                        <TextView android:id="@+id/tv_yield_per_acre" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="--" android:textSize="14sp" android:textStyle="bold" android:textColor="#212121" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:text="@string/result_total_yield" android:textSize="14sp" android:textColor="#424242" android:fontFamily="sans-serif" />
+                        <TextView android:id="@+id/tv_total_yield" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="--" android:textSize="14sp" android:textStyle="bold" android:textColor="#212121" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="#BBDEFB" android:layout_marginBottom="12dp" />
+
+                    <TextView android:id="@+id/tv_yield_summary" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="" android:textSize="13sp" android:textColor="#1565C0" android:fontFamily="sans-serif"
+                        android:layout_marginBottom="16dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_share"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:text="@string/btn_share_result"
+                        android:textColor="#1565C0"
+                        android:fontFamily="sans-serif"
+                        app:strokeColor="#1565C0"
+                        app:cornerRadius="50dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </ScrollView>
+
+</LinearLayout>

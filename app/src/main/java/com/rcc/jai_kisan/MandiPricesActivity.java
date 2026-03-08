@@ -67,9 +67,8 @@ public class MandiPricesActivity extends AppCompatActivity {
     private static final String GEMINI_API_KEY = BuildConfig.GEMINI_API_KEY;
 
     // Using Gemma 3 4B for unlimited free usage
-    private static final String GEMINI_URL =
-            "https://generativelanguage.googleapis.com/v1beta/models/gemma-3-4b-it:generateContent?key="
-                    + GEMINI_API_KEY;
+    private static final String GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="
+            + GEMINI_API_KEY;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -103,7 +102,8 @@ public class MandiPricesActivity extends AppCompatActivity {
 
         initCropVarieties();
 
-        ArrayAdapter<CharSequence> stateAdapter = ArrayAdapter.createFromResource(this, R.array.states_array, android.R.layout.simple_dropdown_item_1line);
+        ArrayAdapter<CharSequence> stateAdapter = ArrayAdapter.createFromResource(this, R.array.states_array,
+                android.R.layout.simple_dropdown_item_1line);
         spinnerState.setAdapter(stateAdapter);
 
         String[] crops = {
@@ -114,24 +114,29 @@ public class MandiPricesActivity extends AppCompatActivity {
         ArrayAdapter<String> cropAdapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, crops);
         spinnerCrop.setAdapter(cropAdapter);
 
-        final String[] sortFieldDisplay = {"Date / तारीख", "Price / कीमत", "Min Price / न्यूनतम", "Max Price / अधिकतम"};
-        final String[] sortFieldApi = {"arrival_date", "modal_price", "min_price", "max_price"};
+        final String[] sortFieldDisplay = { "Date / तारीख", "Price / कीमत", "Min Price / न्यूनतम",
+                "Max Price / अधिकतम" };
+        final String[] sortFieldApi = { "arrival_date", "modal_price", "min_price", "max_price" };
         selectedSortField = sortFieldApi[0];
 
-        final String[] sortOrderDisplay = {"Des / अवरोही", "Asc / आरोही"};
-        final String[] sortOrderApi = {"desc", "asc"};
+        final String[] sortOrderDisplay = { "Des / अवरोही", "Asc / आरोही" };
+        final String[] sortOrderApi = { "desc", "asc" };
         selectedSortOrder = sortOrderApi[0];
 
-        ArrayAdapter<String> sortFieldAdapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, sortFieldDisplay);
+        ArrayAdapter<String> sortFieldAdapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line,
+                sortFieldDisplay);
         spinnerSortField.setAdapter(sortFieldAdapter);
         spinnerSortField.setText(sortFieldDisplay[0], false);
 
-        ArrayAdapter<String> sortOrderAdapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, sortOrderDisplay);
+        ArrayAdapter<String> sortOrderAdapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line,
+                sortOrderDisplay);
         spinnerSortOrder.setAdapter(sortOrderAdapter);
         spinnerSortOrder.setText(sortOrderDisplay[0], false);
 
-        spinnerSortField.setOnItemClickListener((parent, view, position, id) -> selectedSortField = sortFieldApi[position]);
-        spinnerSortOrder.setOnItemClickListener((parent, view, position, id) -> selectedSortOrder = sortOrderApi[position]);
+        spinnerSortField
+                .setOnItemClickListener((parent, view, position, id) -> selectedSortField = sortFieldApi[position]);
+        spinnerSortOrder
+                .setOnItemClickListener((parent, view, position, id) -> selectedSortOrder = sortOrderApi[position]);
 
         spinnerState.setOnItemClickListener((parent, view, position, id) -> {
             String selectedState = (String) parent.getItemAtPosition(position);
@@ -145,7 +150,8 @@ public class MandiPricesActivity extends AppCompatActivity {
                     .replace(" ", "_").replace("-", "_") + "_cities";
             int citiesArrayId = getResources().getIdentifier(arrayName, "array", getPackageName());
             if (citiesArrayId != 0) {
-                ArrayAdapter<CharSequence> cityAdapter = ArrayAdapter.createFromResource(MandiPricesActivity.this, citiesArrayId, android.R.layout.simple_dropdown_item_1line);
+                ArrayAdapter<CharSequence> cityAdapter = ArrayAdapter.createFromResource(MandiPricesActivity.this,
+                        citiesArrayId, android.R.layout.simple_dropdown_item_1line);
                 spinnerCity.setAdapter(cityAdapter);
             } else {
                 Log.e("CITY_SPINNER", "No city array found for: " + arrayName);
@@ -160,15 +166,16 @@ public class MandiPricesActivity extends AppCompatActivity {
             spinnerVariety.setText("", false);
             if (cropVarietiesMap.containsKey(englishCropName)) {
                 String[] varieties = cropVarietiesMap.get(englishCropName);
-                ArrayAdapter<String> varietyAdapter = new ArrayAdapter<>(MandiPricesActivity.this, android.R.layout.simple_dropdown_item_1line, varieties);
+                ArrayAdapter<String> varietyAdapter = new ArrayAdapter<>(MandiPricesActivity.this,
+                        android.R.layout.simple_dropdown_item_1line, varieties);
                 spinnerVariety.setAdapter(varietyAdapter);
             } else {
-                String[] defaultVarieties = {"Other / अन्य", "Common / सामान्य"};
-                ArrayAdapter<String> varietyAdapter = new ArrayAdapter<>(MandiPricesActivity.this, android.R.layout.simple_dropdown_item_1line, defaultVarieties);
+                String[] defaultVarieties = { "Other / अन्य", "Common / सामान्य" };
+                ArrayAdapter<String> varietyAdapter = new ArrayAdapter<>(MandiPricesActivity.this,
+                        android.R.layout.simple_dropdown_item_1line, defaultVarieties);
                 spinnerVariety.setAdapter(varietyAdapter);
             }
         });
-
 
         btnDateFrom.setOnClickListener(v -> showDatePicker(btnDateFrom));
         btnDateTo.setOnClickListener(v -> showDatePicker(btnDateTo));
@@ -199,7 +206,8 @@ public class MandiPricesActivity extends AppCompatActivity {
             String variety = spinnerVariety.getText().toString();
 
             if (state.isEmpty() || city.isEmpty() || crop.isEmpty()) {
-                Toast.makeText(this, "Please select State, City and Crop.\nकृपया राज्य, शहर और फसल चुनें।", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Please select State, City and Crop.\nकृपया राज्य, शहर और फसल चुनें।",
+                        Toast.LENGTH_LONG).show();
                 return;
             }
             fetchPrices(state, city, crop, variety);
@@ -209,34 +217,34 @@ public class MandiPricesActivity extends AppCompatActivity {
     private void initCropVarieties() {
         cropVarietiesMap = new HashMap<>();
 
-        cropVarietiesMap.put("Wheat", new String[]{
+        cropVarietiesMap.put("Wheat", new String[] {
                 "Lokwan / लोकवन", "Sharbati / शरबती", "Durum / डुरम", "Deshi / देसी", "Other / अन्य"
         });
-        cropVarietiesMap.put("Rice", new String[]{
+        cropVarietiesMap.put("Rice", new String[] {
                 "Basmati / बासमती", "Sona Masoori / सोना मसूरी", "Kolam / कोलम", "IR 64 / आई आर 64", "Other / अन्य"
         });
-        cropVarietiesMap.put("Onion", new String[]{
+        cropVarietiesMap.put("Onion", new String[] {
                 "Red / लाल", "White / सफेद", "Pink / गुलाबी", "Nasik / नासिक", "Other / अन्य"
         });
-        cropVarietiesMap.put("Potato", new String[]{
+        cropVarietiesMap.put("Potato", new String[] {
                 "Jyoti / ज्योति", "Chandramukhi / चंद्रमुखी", "Sugar Free / शुगर फ्री", "Deshi / देसी", "Other / अन्य"
         });
-        cropVarietiesMap.put("Tomato", new String[]{
+        cropVarietiesMap.put("Tomato", new String[] {
                 "Hybrid / हाइब्रिड", "Deshi / देसी", "Himsona / हिमसोना", "Other / अन्य"
         });
-        cropVarietiesMap.put("Maize", new String[]{
+        cropVarietiesMap.put("Maize", new String[] {
                 "Yellow / पीला", "White / सफेद", "Hybrid / हाइब्रिड", "Other / अन्य"
         });
-        cropVarietiesMap.put("Paddy", new String[]{
+        cropVarietiesMap.put("Paddy", new String[] {
                 "Common / सामान्य", "Grade A / ग्रेड ए", "Basmati / बासमती", "Other / अन्य"
         });
-        cropVarietiesMap.put("Mustard", new String[]{
+        cropVarietiesMap.put("Mustard", new String[] {
                 "Black / काली", "Yellow / पीली", "Hybrid / हाइब्रिड", "Other / अन्य"
         });
-        cropVarietiesMap.put("Soyabean", new String[]{
+        cropVarietiesMap.put("Soyabean", new String[] {
                 "Yellow / पीला", "Black / काला", "Other / अन्य"
         });
-        cropVarietiesMap.put("Cotton", new String[]{
+        cropVarietiesMap.put("Cotton", new String[] {
                 "American / अमेरिकन", "Deshi / देसी", "Bt Cotton / बीटी कपास", "Other / अन्य"
         });
     }
@@ -293,13 +301,15 @@ public class MandiPricesActivity extends AppCompatActivity {
                 });
             } else if (govResult != null) {
                 runOnUiThread(() -> {
-                    tvPriceResults.setText("Official data not found, getting expert AI report...\nआधिकारिक डेटा नहीं मिला, विशेषज्ञ AI रिपोर्ट प्राप्त की जा रही है...");
+                    tvPriceResults.setText(
+                            "Official data not found, getting expert AI report...\nआधिकारिक डेटा नहीं मिला, विशेषज्ञ AI रिपोर्ट प्राप्त की जा रही है...");
                     cardResult.setVisibility(View.VISIBLE);
                 });
                 fetchFromGeminiApi(state, city, crop, variety);
             } else {
                 runOnUiThread(() -> {
-                    tvPriceResults.setText("Official source unavailable, getting expert AI report...\nआधिकारिक स्रोत अनुपलब्ध है, विशेषज्ञ AI रिपोर्ट प्राप्त की जा रही है...");
+                    tvPriceResults.setText(
+                            "Official source unavailable, getting expert AI report...\nआधिकारिक स्रोत अनुपलब्ध है, विशेषज्ञ AI रिपोर्ट प्राप्त की जा रही है...");
                     cardResult.setVisibility(View.VISIBLE);
                 });
                 fetchFromGeminiApi(state, city, crop, variety);
@@ -313,7 +323,8 @@ public class MandiPricesActivity extends AppCompatActivity {
             String fromDate = btnDateFrom.getTag() instanceof String ? (String) btnDateFrom.getTag() : "";
             String toDate = btnDateTo.getTag() instanceof String ? (String) btnDateTo.getTag() : "";
 
-            StringBuilder queryBuilder = new StringBuilder("https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070");
+            StringBuilder queryBuilder = new StringBuilder(
+                    "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070");
             queryBuilder.append("?api-key=").append(GOV_API_KEY).append("&format=json&limit=100");
             queryBuilder.append("&filters[district]=").append(java.net.URLEncoder.encode(city, "UTF-8"));
             queryBuilder.append("&filters[commodity]=").append(java.net.URLEncoder.encode(crop, "UTF-8"));
@@ -322,10 +333,13 @@ public class MandiPricesActivity extends AppCompatActivity {
                 queryBuilder.append("&filters[variety]=").append(java.net.URLEncoder.encode(variety, "UTF-8"));
             }
 
-            if (!fromDate.isEmpty()) queryBuilder.append("&filters[arrival_date][from]=").append(fromDate);
-            if (!toDate.isEmpty()) queryBuilder.append("&filters[arrival_date][to]=").append(toDate);
+            if (!fromDate.isEmpty())
+                queryBuilder.append("&filters[arrival_date][from]=").append(fromDate);
+            if (!toDate.isEmpty())
+                queryBuilder.append("&filters[arrival_date][to]=").append(toDate);
 
-            if (selectedSortField != null && !selectedSortField.isEmpty() && selectedSortOrder != null && !selectedSortOrder.isEmpty()) {
+            if (selectedSortField != null && !selectedSortField.isEmpty() && selectedSortOrder != null
+                    && !selectedSortOrder.isEmpty()) {
                 queryBuilder.append("&sort[").append(selectedSortField).append("]=").append(selectedSortOrder);
             }
 
@@ -359,12 +373,17 @@ public class MandiPricesActivity extends AppCompatActivity {
                     StringBuilder resultText = new StringBuilder();
                     for (int i = 0; i < records.length(); i++) {
                         JSONObject item = records.getJSONObject(i);
-                        resultText.append("● **Date / तिथि:** ").append(item.optString("arrival_date", "N/A")).append("  \n")
+                        resultText.append("● **Date / तिथि:** ").append(item.optString("arrival_date", "N/A"))
+                                .append("  \n")
                                 .append("  **Market / मंडी:** ").append(item.optString("market", "N/A")).append("  \n")
-                                .append("  **Variety / किस्म:** ").append(item.optString("variety", "N/A")).append("  \n")
-                                .append("  **Min / न्यूनतम:** ₹").append(item.optString("min_price", "N/A")).append("  \n")
-                                .append("  **Max / अधिकतम:** ₹").append(item.optString("max_price", "N/A")).append("  \n")
-                                .append("  **Modal / औसत:** ₹").append(item.optString("modal_price", "N/A")).append("\n\n");
+                                .append("  **Variety / किस्म:** ").append(item.optString("variety", "N/A"))
+                                .append("  \n")
+                                .append("  **Min / न्यूनतम:** ₹").append(item.optString("min_price", "N/A"))
+                                .append("  \n")
+                                .append("  **Max / अधिकतम:** ₹").append(item.optString("max_price", "N/A"))
+                                .append("  \n")
+                                .append("  **Modal / औसत:** ₹").append(item.optString("modal_price", "N/A"))
+                                .append("\n\n");
                     }
                     return resultText.toString();
                 } else {
@@ -378,7 +397,8 @@ public class MandiPricesActivity extends AppCompatActivity {
             Log.e("GOV_API_ERROR", "Network/JSON error", e);
             return null;
         } finally {
-            if (conn != null) conn.disconnect();
+            if (conn != null)
+                conn.disconnect();
         }
     }
 
@@ -391,7 +411,7 @@ public class MandiPricesActivity extends AppCompatActivity {
         String fromDateStr = btnDateFrom.getTag() instanceof String ? (String) btnDateFrom.getTag() : "today";
         String toDateStr = btnDateTo.getTag() instanceof String ? (String) btnDateTo.getTag() : "";
         String dateInfo = "for " + fromDateStr + (toDateStr.isEmpty() ? "" : " to " + toDateStr);
-        if(fromDateStr.equals("today") && toDateStr.isEmpty()){
+        if (fromDateStr.equals("today") && toDateStr.isEmpty()) {
             dateInfo = "for today (" + new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date()) + ")";
         }
 
@@ -401,8 +421,10 @@ public class MandiPricesActivity extends AppCompatActivity {
         }
 
         // ✅ FIXED PROMPT: Enforcing Strict Paragraph Separation for narrative sections
-        String prompt = "Generate a title: '**Agriculture Data Expert Report: " + cropTitle + " in " + city + "**'.\n\n" +
-                "Then, provide a complete, bilingual report for " + cropTitle + " in " + city + " district, " + state + ", " + dateInfo + ". " +
+        String prompt = "Generate a title: '**Agriculture Data Expert Report: " + cropTitle + " in " + city + "**'.\n\n"
+                +
+                "Then, provide a complete, bilingual report for " + cropTitle + " in " + city + " district, " + state
+                + ", " + dateInfo + ". " +
                 "Your response MUST be in clean Markdown format.\n\n" +
                 "**STRICT FORMAT RULES:**\n" +
                 "1. For the 'Market Prices' section: Use a list with labels (English / Hindi).\n" +
@@ -435,7 +457,6 @@ public class MandiPricesActivity extends AppCompatActivity {
                 "   [Write the disclaimer in English.]\n\n" +
                 "   [Write the disclaimer in Hindi.]";
 
-
         JsonObject textPart = new JsonObject();
         textPart.addProperty("text", prompt);
         JsonArray parts = new JsonArray();
@@ -447,14 +468,19 @@ public class MandiPricesActivity extends AppCompatActivity {
         JsonObject requestJson = new JsonObject();
         requestJson.add("contents", contents);
 
-        RequestBody body = RequestBody.create(requestJson.toString(), MediaType.get("application/json; charset=utf-8"));
+        String payload = requestJson.toString();
+        Log.d("GEMINI_API_DEBUG", "URL: " + GEMINI_URL);
+        Log.d("GEMINI_API_DEBUG", "Payload: " + payload);
+
+        RequestBody body = RequestBody.create(payload, MediaType.get("application/json; charset=utf-8"));
         Request request = new Request.Builder().url(GEMINI_URL).post(body).build();
 
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(@NonNull Call call, @NonNull IOException e) {
                 runOnUiThread(() -> {
-                    tvPriceResults.setText("Could not get an AI report. Please check your internet connection.\nAI रिपोर्ट प्राप्त नहीं हो सकी। कृपया अपना इंटरनेट कनेक्शन जांचें।");
+                    tvPriceResults.setText(
+                            "Could not get an AI report. Please check your internet connection.\nAI रिपोर्ट प्राप्त नहीं हो सकी। कृपया अपना इंटरनेट कनेक्शन जांचें।");
                     loadingIndicator.setVisibility(View.GONE);
                     cardResult.setVisibility(View.VISIBLE);
                     btnGetPrices.setEnabled(true);
@@ -473,10 +499,12 @@ public class MandiPricesActivity extends AppCompatActivity {
                             JsonObject json = JsonParser.parseString(responseBody).getAsJsonObject();
                             if (json.has("candidates") && json.getAsJsonArray("candidates").size() > 0) {
                                 JsonObject candidate = json.getAsJsonArray("candidates").get(0).getAsJsonObject();
-                                if (candidate.has("finishReason") && "SAFETY".equals(candidate.get("finishReason").getAsString())) {
+                                if (candidate.has("finishReason")
+                                        && "SAFETY".equals(candidate.get("finishReason").getAsString())) {
                                     finalResultTextForFallback = "Could not generate estimate due to safety settings.\nसुरक्षा सेटिंग्स के कारण अनुमान उत्पन्न नहीं हो सका।";
                                 } else if (candidate.has("content")) {
-                                    String geminiMarkdownResult = candidate.getAsJsonObject("content").getAsJsonArray("parts").get(0).getAsJsonObject().get("text").getAsString();
+                                    String geminiMarkdownResult = candidate.getAsJsonObject("content")
+                                            .getAsJsonArray("parts").get(0).getAsJsonObject().get("text").getAsString();
                                     markwon.setMarkdown(tvPriceResults, geminiMarkdownResult);
                                     // Success! Return here.
                                     loadingIndicator.setVisibility(View.GONE);
@@ -492,9 +520,11 @@ public class MandiPricesActivity extends AppCompatActivity {
                             }
                         } else {
                             Log.e("GEMINI_API_ERROR", "API Error Code: " + responseCode + ", Body: " + responseBody);
-                            finalResultTextForFallback = "AI service error (" + responseCode + "). Please try again.\nAI सेवा त्रुटि (" + responseCode + ")। कृपया पुनः प्रयास करें।";
+                            finalResultTextForFallback = "AI service error (" + responseCode
+                                    + "). Please try again.\nAI सेवा त्रुटि (" + responseCode
+                                    + ")। कृपया पुनः प्रयास करें।";
                         }
-                    } catch (Exception e){
+                    } catch (Exception e) {
                         Log.e("GEMINI_API_ERROR", "Error parsing Gemini response", e);
                         finalResultTextForFallback = "Received an unreadable response from the AI expert.\nAI विशेषज्ञ से एक अपठनीय प्रतिक्रिया प्राप्त हुई।";
                     }

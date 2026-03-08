@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FarmingToolsActivity — Hub Layout (v3)
+
+    Toolbar pattern matches Mandi Prices exactly:
+      • Root LinearLayout with fitsSystemWindows="true"
+        → OS insets the layout below the status bar automatically
+      • AppBarLayout has transparent background
+      • Inside AppBarLayout: a MaterialCardView with cardCornerRadius="32dp"
+        with horizontal + top margins → creates the floating pill effect
+      • MaterialToolbar sits inside that pill card
+
+    Card fill:
+      • ScrollView with fillViewport="true"
+      • Inner LinearLayout has layout_height="match_parent"
+      • Each card row uses a fixed 160dp height so cards are tall
+        and fill the available space evenly
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#E5E5D8"
+    android:fitsSystemWindows="true">
+
+    <!-- Pill toolbar — transparent AppBarLayout + card with rounded 32dp corners -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginTop="8dp"
+            app:cardCornerRadius="32dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp"
+            app:cardUseCompatPadding="true"
+            app:cardBackgroundColor="#E07854">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:title="@string/farming_tools_title"
+                app:titleTextColor="#1A1A1A"
+                app:titleTextAppearance="@style/TextAppearance.ToolbarTitle"
+                app:navigationIcon="@drawable/ic_arrow_back_24"
+                app:navigationIconTint="#1A1A1A" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Scrollable content — fillViewport makes it expand to fill remaining height -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="20dp">
+
+            <!-- ROW 1 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <!-- Fertilizer Calculator -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_fertilizer"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp"
+                    app:rippleColor="?attr/colorControlHighlight">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="20dp">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:src="@drawable/ic_sprout"
+                            app:tint="#388E3C"
+                            android:contentDescription="@string/tool_fertilizer_en" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tool_fertilizer_en"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:textColor="#212121"
+                            android:gravity="center"
+                            android:fontFamily="sans-serif"
+                            android:layout_marginTop="14dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tool_fertilizer_hi"
+                            android:textSize="13sp"
+                            android:textColor="#757575"
+                            android:gravity="center"
+                            android:fontFamily="sans-serif"
+                            android:layout_marginTop="5dp" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Yield Estimator -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_yield"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp"
+                    app:rippleColor="?attr/colorControlHighlight">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="20dp">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:src="@drawable/ic_trending_up"
+                            app:tint="#1976D2"
+                            android:contentDescription="@string/tool_yield_en" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tool_yield_en"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:textColor="#212121"
+                            android:gravity="center"
+                            android:fontFamily="sans-serif"
+                            android:layout_marginTop="14dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tool_yield_hi"
+                            android:textSize="13sp"
+                            android:textColor="#757575"
+                            android:gravity="center"
+                            android:fontFamily="sans-serif"
+                            android:layout_marginTop="5dp" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <!-- ROW 2 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <!-- Irrigation Planner -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_irrigation"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp"
+                    app:rippleColor="?attr/colorControlHighlight">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="20dp">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:src="@drawable/ic_water_drop"
+                            app:tint="#0288D1"
+                            android:contentDescription="@string/tool_irrigation_en" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tool_irrigation_en"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:textColor="#212121"
+                            android:gravity="center"
+                            android:fontFamily="sans-serif"
+                            android:layout_marginTop="14dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tool_irrigation_hi"
+                            android:textSize="13sp"
+                            android:textColor="#757575"
+                            android:gravity="center"
+                            android:fontFamily="sans-serif"
+                            android:layout_marginTop="5dp" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Cost Calculator -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_cost"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp"
+                    app:rippleColor="?attr/colorControlHighlight">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="20dp">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:src="@drawable/ic_calculate"
+                            app:tint="#E64A19"
+                            android:contentDescription="@string/tool_cost_en" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tool_cost_en"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:textColor="#212121"
+                            android:gravity="center"
+                            android:fontFamily="sans-serif"
+                            android:layout_marginTop="14dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tool_cost_hi"
+                            android:textSize="13sp"
+                            android:textColor="#757575"
+                            android:gravity="center"
+                            android:fontFamily="sans-serif"
+                            android:layout_marginTop="5dp" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

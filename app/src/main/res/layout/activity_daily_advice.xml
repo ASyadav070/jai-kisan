@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/app_background"
+    tools:context=".DailyAdviceActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:fitsSystemWindows="true">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:elevation="0dp"
+            android:background="@android:color/transparent">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp"
+                app:cardCornerRadius="32dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/theme_sandy_brown">
+
+                <com.google.android.material.appbar.MaterialToolbar
+                    android:id="@+id/toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="?attr/actionBarSize"
+                    app:title="Daily Advice / दैनिक सलाह"
+                    app:titleTextColor="@color/text_on_sandy_brown"
+                    app:navigationIcon="@drawable/ic_arrow_back_24"
+                    app:navigationIconTint="@color/text_on_sandy_brown"/>
+            </com.google.android.material.card.MaterialCardView>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="360dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#EDEDF2">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:padding="32dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Irrigation Tip" android:textStyle="bold" android:textSize="22sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="सिंचाई सुझाव" android:textStyle="bold" android:textSize="22sp" android:layout_marginTop="4dp"/>
+                        <ImageView android:layout_width="140dp" android:layout_height="140dp" android:layout_marginTop="20dp" android:src="@drawable/ic_irrigation"/>
+                        <TextView android:id="@+id/tvIrrigationEnglish" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Water crops deeply and less frequently for healthy roots." android:layout_marginTop="24dp" android:textSize="16sp" android:textAlignment="center"/>
+                        <TextView android:id="@+id/tvIrrigationHindi" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="स्वस्थ जड़ों के लिए गहराई से और कम बार सिंचाई करें।" android:layout_marginTop="8dp" android:textSize="15sp" android:textAlignment="center"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="360dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#EDEDF2">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:padding="32dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pest Alert" android:textStyle="bold" android:textSize="22sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="कीट चेतावनी" android:textStyle="bold" android:textSize="22sp" android:layout_marginTop="4dp"/>
+                        <ImageView android:layout_width="140dp" android:layout_height="140dp" android:layout_marginTop="20dp" android:src="@drawable/ic_pest"/>
+                        <TextView android:id="@+id/tvPestEnglish" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Check leaves regularly for pests." android:layout_marginTop="24dp" android:textSize="16sp" android:textAlignment="center"/>
+                        <TextView android:id="@+id/tvPestHindi" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="कीटों के लिए नियमित रूप से पत्तियों की जाँच करें।" android:layout_marginTop="8dp" android:textSize="15sp" android:textAlignment="center"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="360dp"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#EDEDF2">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:padding="32dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Seasonal Reminder" android:textStyle="bold" android:textSize="22sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="मौसमी अनुस्मारक" android:textStyle="bold" android:textSize="22sp" android:layout_marginTop="4dp"/>
+                        <ImageView android:layout_width="140dp" android:layout_height="140dp" android:layout_marginTop="20dp" android:src="@drawable/ic_season"/>
+                        <TextView android:id="@+id/tvSeasonEnglish" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Add compost before the sowing cycle." android:layout_marginTop="24dp" android:textSize="16sp" android:textAlignment="center"/>
+                        <TextView android:id="@+id/tvSeasonHindi" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="बुवाई चक्र से पहले खाद डालें।" android:layout_marginTop="8dp" android:textSize="15sp" android:textAlignment="center"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="-8dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
+            <View android:layout_width="8dp" android:layout_height="8dp" android:layout_margin="4dp" android:background="@drawable/circle_indicator_active" />
+            <View android:layout_width="8dp" android:layout_height="8dp" android:layout_margin="4dp" android:background="@drawable/circle_indicator_inactive" />
+            <View android:layout_width="8dp" android:layout_height="8dp" android:layout_margin="4dp" android:background="@drawable/circle_indicator_inactive" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="28dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Crop Journey / फसल समयरेखा"
+                    android:textStyle="bold"
+                    android:textSize="20sp"
+                    android:textColor="#2D3436"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="32dp"
+                    android:gravity="center_vertical"
+                    android:weightSum="4">
+
+                    <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_check_circle" app:tint="#4CAF50" />
+                    <View android:layout_width="0dp" android:layout_height="4dp" android:layout_weight="1" android:background="#4CAF50" />
+
+                    <ImageView android:id="@+id/ivStep2" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_radio_button_checked" app:tint="@color/theme_sandy_brown" />
+                    <View android:layout_width="0dp" android:layout_height="4dp" android:layout_weight="1" android:background="#DFE6E9" />
+
+                    <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_radio_button_unchecked" app:tint="#B2BEC3" />
+                    <View android:layout_width="0dp" android:layout_height="4dp" android:layout_weight="1" android:background="#DFE6E9" />
+
+                    <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_flag" app:tint="#B2BEC3" />
+                </LinearLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+                    <TextView android:id="@+id/lblSowing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sowing" android:textSize="12sp" android:textColor="#636E72" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"/>
+                    <TextView android:id="@+id/lblGrowth" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Growth" android:textStyle="bold" android:textColor="@color/theme_sandy_brown" android:textSize="13sp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"/>
+                    <TextView android:id="@+id/lblHarvest" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Harvest" android:textSize="12sp" android:textColor="#636E72" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#F1F2F6">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="20dp"
+                        android:orientation="vertical">
+                        <TextView android:id="@+id/tvPhaseTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Current: Vegetative (Week 6)" android:textStyle="bold" android:textSize="16sp" android:textColor="#2D3436"/>
+                        <TextView android:id="@+id/tvPhaseDescription" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Focus on water management and nitrogen intake today. This stage usually lasts 3 more weeks." android:textSize="14sp" android:layout_marginTop="8dp" android:lineSpacingExtra="4dp" android:textColor="#636E72"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -20,4 +20,66 @@
 
     <style name="Theme.Jai_Kisan" parent="Base.Theme.Jai_Kisan" />
 
+    <!-- ===== Farming Tools Styles ===== -->
+
+    <!-- TopAppBar Title: 20sp Bold, #1A1A1A -->
+    <style name="TextAppearance.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#1A1A1A</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Tool Grid Card: 20dp radius, 4dp elevation, white background -->
+    <style name="Widget.App.ToolCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">4dp</item>
+        <item name="cardBackgroundColor">#FFFFFF</item>
+    </style>
+
+    <!-- Input Fields: OutlinedBox, 12dp corners, #BDBDBD border -->
+    <style name="Widget.App.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeColor">#BDBDBD</item>
+        <item name="hintTextColor">#9E9E9E</item>
+    </style>
+
+    <!-- Dropdown (Exposed): same as TextInputLayout + ExposedDropdownMenu -->
+    <style name="Widget.App.TextInputLayout.ExposedDropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeColor">#BDBDBD</item>
+        <item name="hintTextColor">#9E9E9E</item>
+    </style>
+
+    <!-- Full-width Pill CTA Button (Calculate / Estimate) -->
+    <style name="Widget.App.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="cornerRadius">50dp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Centered wrap_content Pill Button (Coming Soon "Go Back") -->
+    <style name="Widget.App.Button.ComingSoon" parent="Widget.Material3.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:paddingStart">32dp</item>
+        <item name="android:paddingEnd">32dp</item>
+        <item name="cornerRadius">50dp</item>
+        <item name="backgroundTint">#4A7C59</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
 </resources>

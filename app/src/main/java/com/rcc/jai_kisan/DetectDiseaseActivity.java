@@ -40,7 +40,6 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
-
 public class DetectDiseaseActivity extends AppCompatActivity {
 
     private static final int REQUEST_IMAGE_CAPTURE = 1;
@@ -48,19 +47,9 @@ public class DetectDiseaseActivity extends AppCompatActivity {
 
     // This is your new, 100% secure line
     private static final String GEMINI_API_KEY = BuildConfig.GEMINI_API_KEY;
-    // THIS LINE IS THE PROBLEM (it's an unstable "preview" model)
-    // THIS IS THE CORRECT, STABLE, LITE MODEL
 
-    // NEW (Fixed with specific version ID)
-    // Alternative: Use 'v1' instead of 'v1beta'
-    // CORRECTED URL: Uses the stable "Gemini 2.5 Flash" (Standard) found in your list
-    // CORRECTED URL: Use Gemini 2.0 Flash (Stable, High Limit)
-    // USE THIS EXACT URL - It points to the updated 1.5 Flash (Sep 2024 version)
-    // USE THIS EXACT MODEL NAME
-    // FASTER VERSION (4 Billion Parameters instead of 12)
-    private static final String GEMINI_URL =
-            "https://generativelanguage.googleapis.com/v1beta/models/gemma-3-4b-it:generateContent?key="
-                    + GEMINI_API_KEY;
+    private static final String GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="
+            + GEMINI_API_KEY;
 
     private ImageView imagePreview;
     private TextView placeholderText;
@@ -168,7 +157,6 @@ public class DetectDiseaseActivity extends AppCompatActivity {
         }
     }
 
-
     private void callGeminiAPI(Bitmap bitmap) {
         OkHttpClient client = new OkHttpClient.Builder()
                 .connectTimeout(60, TimeUnit.SECONDS)
@@ -183,19 +171,25 @@ public class DetectDiseaseActivity extends AppCompatActivity {
         JsonArray parts = new JsonArray();
         JsonObject textPart = new JsonObject();
         String prompt = "You are an agricultural expert for Indian farmers. Analyze this image.\n" +
-                "Your response MUST be in a clean, fully bilingual, and point-wise format. For EACH section, follow these rules exactly:\n" +
-                "1. Create a single bold heading line with the English heading, a space, a forward slash, a space, and then the bold Hindi heading.\n" +
-                "2. On the next line, write the complete English description for that section using bullet points (`- `).\n" +
+                "Your response MUST be in a clean, fully bilingual, and point-wise format. For EACH section, follow these rules exactly:\n"
+                +
+                "1. Create a single bold heading line with the English heading, a space, a forward slash, a space, and then the bold Hindi heading.\n"
+                +
+                "2. On the next line, write the complete English description for that section using bullet points (`- `).\n"
+                +
                 "3. Leave one empty line for a paragraph break.\n" +
-                "4. On the next line, write the complete Hindi translation for that description, also using bullet points (`- `).\n\n" +
+                "4. On the next line, write the complete Hindi translation for that description, also using bullet points (`- `).\n\n"
+                +
                 "**Crucial Example of the required format for every section:**\n" +
                 "**Possible Diseases / संभावित रोग**\n" +
                 "- The leaf shows signs of Bacterial Leaf Streak.\n" +
                 "- This is common in maize crops during humid weather.\n\n" +
                 "- पत्ती पर बैक्टीरियल लीफ स्ट्रीक के लक्षण दिखाई दे रहे हैं।\n" +
                 "- यह आर्द्र मौसम के दौरान मक्के की फसलों में आम है।\n\n" +
-                "**VERY IMPORTANT FOR 'Government Schemes' SECTION:** After the description, you MUST provide a link using Markdown syntax. The link text MUST be 'Click here for more information / अधिक जानकारी के लिए यहां क्लिक करें'. The URL should be a genuine, official government portal like https://agricoop.gov.in/.\n\n" +
-                "Now, provide your full analysis for the image using this exact, point-wise, fully bilingual format for all these sections:\n" +
+                "**VERY IMPORTANT FOR 'Government Schemes' SECTION:** After the description, you MUST provide a link using Markdown syntax. The link text MUST be 'Click here for more information / अधिक जानकारी के लिए यहां क्लिक करें'. The URL should be a genuine, official government portal like https://agricoop.gov.in/.\n\n"
+                +
+                "Now, provide your full analysis for the image using this exact, point-wise, fully bilingual format for all these sections:\n"
+                +
                 "- Introduction\n" +
                 "- Crop Name\n" +
                 "- Health Status\n" +
@@ -219,23 +213,27 @@ public class DetectDiseaseActivity extends AppCompatActivity {
         JsonObject requestJson = new JsonObject();
         requestJson.add("contents", contents);
 
+        String payload = requestJson.toString();
+        android.util.Log.d("GEMINI_API", "URL: " + GEMINI_URL);
+        android.util.Log.d("GEMINI_API", "Payload: " + payload);
+
         RequestBody body = RequestBody.create(
-                requestJson.toString(),
-                MediaType.get("application/json; charset=utf-8")
-        );
+                payload,
+                MediaType.get("application/json; charset=utf-8"));
 
         Request request = new Request.Builder()
                 .url(GEMINI_URL)
                 .post(body)
                 .build();
 
-
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, IOException e) {
                 runOnUiThread(() -> {
                     tvDiseaseName.setText("Error");
-                    tvDiseaseInfo.setText("Failed to connect. Please check your internet connection.\nकनेक्शन विफल। कृपया अपना इंटरनेट कनेक्शन जांचें।\n" + e.getMessage());
+                    tvDiseaseInfo.setText(
+                            "Failed to connect. Please check your internet connection.\nकनेक्शन विफल। कृपया अपना इंटरनेट कनेक्शन जांचें।\n"
+                                    + e.getMessage());
                     cardResult.setVisibility(View.VISIBLE);
                     loadingIndicator.setVisibility(View.GONE);
                     btnDetectDisease.setEnabled(true);
@@ -248,8 +246,10 @@ public class DetectDiseaseActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     try {
                         if (!response.isSuccessful()) {
+                            android.util.Log.e("GEMINI_API",
+                                    "Error Code: " + response.code() + ", Body: " + responseBody);
                             tvDiseaseName.setText("API Error: " + response.code());
-                            tvDiseaseInfo.setText(responseBody);
+                            tvDiseaseInfo.setText("Error details logged.\n" + responseBody);
                             cardResult.setVisibility(View.VISIBLE);
                             return;
                         }
@@ -281,4 +281,3 @@ public class DetectDiseaseActivity extends AppCompatActivity {
         });
     }
 }
-

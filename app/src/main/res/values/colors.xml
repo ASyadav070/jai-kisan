@@ -59,6 +59,32 @@
     <color name="alert_safe_bg">@color/theme_celadon</color>
     <color name="alert_safe_text_and_icon">@color/theme_black_bean</color>
 
+    <!-- ===== Farming Tools Brand Palette ===== -->
+    <color name="farming_topbar">#E07854</color>
+    <color name="farming_background">#E5E5D8</color>
+    <color name="farming_card_surface">#FFFFFF</color>
+
+    <!-- Tool Icon Colors -->
+    <color name="icon_fertilizer">#388E3C</color>
+    <color name="icon_yield">#1976D2</color>
+    <color name="icon_irrigation">#0288D1</color>
+    <color name="icon_cost">#E64A19</color>
+
+    <!-- CTA Buttons -->
+    <color name="btn_fertilizer">#2E7D32</color>
+    <color name="btn_fertilizer_ripple">#1B5E20</color>
+    <color name="btn_yield">#1565C0</color>
+    <color name="btn_yield_ripple">#0D47A1</color>
+    <color name="btn_coming_soon">#4A7C59</color>
+
+    <!-- Text Colors (Farming Tools) -->
+    <color name="ft_text_primary">#212121</color>
+    <color name="ft_text_secondary">#757575</color>
+    <color name="ft_text_hint">#9E9E9E</color>
+    <color name="ft_text_coming_soon_sub">#616161</color>
+    <color name="ft_input_border">#BDBDBD</color>
+    <color name="ft_topbar_text">#1A1A1A</color>
+
 </resources>
 
 

@@ -36,8 +36,10 @@
         <activity android:name=".MandiPricesActivity"
             android:exported="false" />
 
-        <activity android:name=".GovernmentSchemesActivity"
-            android:exported="false" />
+        <activity android:name=".DailyAdviceActivity"/>
+
+
+
 
         <activity android:name=".DetectDiseaseActivity"
             android:exported="true" />
@@ -54,7 +56,25 @@
 
 
 
+        <!-- ===== Farming Tools Activities ===== -->
+        <activity
+            android:name=".FarmingToolsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FertilizerCalculatorActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".YieldEstimatorActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ComingSoonActivity"
+            android:exported="false" />
+
     </application>
+
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>

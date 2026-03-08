@@ -241,9 +241,9 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Govt Schemes -->
+    <!-- Farming Tools -->
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardSchemes"
+        android:id="@+id/cardFarmingTools"
         style="@style/Widget.Material3.CardView.Elevated"
         android:layout_width="0dp"
         android:layout_height="150dp"
@@ -265,16 +265,16 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <!-- ✅ IMPROVEMENT: Modern Icon -->
             <ImageView
                 android:layout_width="60dp"
                 android:layout_height="60dp"
-                android:src="@drawable/ic_home_schemes" />
+                android:src="@drawable/ic_sprout"
+                app:tint="#388E3C" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Govt Schemes\n(सरकारी योजनाएं)"
+                android:text="Farming Tools\n(खेती उपकरण)"
                 android:textAlignment="center"
                 android:textSize="16sp"
                 android:textColor="#000"

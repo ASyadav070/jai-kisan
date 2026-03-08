@@ -256,6 +256,7 @@ public class WeatherActivity extends AppCompatActivity {
 
         ivWeatherIcon.setImageResource(iconResId);
     }
+    
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {

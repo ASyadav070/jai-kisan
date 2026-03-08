@@ -55,7 +55,8 @@ public class VoiceAssistantActivity extends AppCompatActivity {
     private boolean isSpeakingEnglish = false;
 
     private static final String GEMINI_API_KEY = BuildConfig.GEMINI_API_KEY;
-    private static final String GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemma-3-4b-it:generateContent?key=" + GEMINI_API_KEY;
+    private static final String GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="
+            + GEMINI_API_KEY;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -96,7 +97,8 @@ public class VoiceAssistantActivity extends AppCompatActivity {
                 String rawText = tvResultHindi.getText().toString();
                 if (!rawText.isEmpty() && !rawText.equals("Thinking... / सोच रहा हूँ...")) {
                     String cleanText = cleanMarkdownForSpeech(rawText);
-                    if (textToSpeech.isSpeaking()) textToSpeech.stop();
+                    if (textToSpeech.isSpeaking())
+                        textToSpeech.stop();
                     isSpeakingHindi = true;
                     isSpeakingEnglish = false;
                     speakText(cleanText, new Locale("hi", "IN"));
@@ -112,7 +114,8 @@ public class VoiceAssistantActivity extends AppCompatActivity {
                 String rawText = tvResultEnglish.getText().toString();
                 if (!rawText.isEmpty() && !rawText.equals("Thinking...")) {
                     String cleanText = cleanMarkdownForSpeech(rawText);
-                    if (textToSpeech.isSpeaking()) textToSpeech.stop();
+                    if (textToSpeech.isSpeaking())
+                        textToSpeech.stop();
                     isSpeakingEnglish = true;
                     isSpeakingHindi = false;
                     speakText(cleanText, Locale.US);
@@ -124,7 +127,8 @@ public class VoiceAssistantActivity extends AppCompatActivity {
     }
 
     private String cleanMarkdownForSpeech(String markdown) {
-        if (markdown == null) return "";
+        if (markdown == null)
+            return "";
         // Remove bold/italic markers
         String clean = markdown.replaceAll("\\*\\*", "").replaceAll("\\*", "");
         // Remove hash headers
@@ -187,7 +191,8 @@ public class VoiceAssistantActivity extends AppCompatActivity {
         if (chatHistory.isEmpty()) {
             // ✅ FIXED PROMPT: Forces ||| Separator & Bilingual Output
             String systemPrompt = "Role: 'Kisan Mitra' (Agriculture Expert).\n\n" +
-                    "**CRITICAL RULE:** You MUST provide the answer in **BOTH Hindi AND English** separated by '|||'.\n" +
+                    "**CRITICAL RULE:** You MUST provide the answer in **BOTH Hindi AND English** separated by '|||'.\n"
+                    +
                     "If you fail to provide the separator '|||', the system will crash.\n\n" +
                     "**RESPONSE STRUCTURE:**\n" +
                     "1. **HINDI PART:**\n" +
@@ -232,10 +237,13 @@ public class VoiceAssistantActivity extends AppCompatActivity {
 
         requestJson.add("contents", contentsArray);
 
+        String payload = requestJson.toString();
+        android.util.Log.d("GEMINI_API", "URL: " + GEMINI_URL);
+        android.util.Log.d("GEMINI_API", "Payload: " + payload);
+
         RequestBody body = RequestBody.create(
-                requestJson.toString(),
-                MediaType.get("application/json; charset=utf-8")
-        );
+                payload,
+                MediaType.get("application/json; charset=utf-8"));
 
         Request request = new Request.Builder()
                 .url(GEMINI_URL)
@@ -249,7 +257,8 @@ public class VoiceAssistantActivity extends AppCompatActivity {
                     progressBar.setVisibility(View.GONE);
                     tvResultHindi.setText("Connection Failed. Check internet.");
                     tvResultEnglish.setText("Connection Failed.");
-                    if (!chatHistory.isEmpty()) chatHistory.remove(chatHistory.size() - 1);
+                    if (!chatHistory.isEmpty())
+                        chatHistory.remove(chatHistory.size() - 1);
                 });
             }
 
@@ -260,9 +269,12 @@ public class VoiceAssistantActivity extends AppCompatActivity {
                     progressBar.setVisibility(View.GONE);
                     try {
                         if (!response.isSuccessful()) {
+                            String errorBody = responseBody;
+                            android.util.Log.e("GEMINI_API", "Error Code: " + response.code() + ", Body: " + errorBody);
                             tvResultHindi.setText("Server Error: " + response.code());
-                            tvResultEnglish.setText("Check Quota. Code: " + response.code());
-                            if (!chatHistory.isEmpty()) chatHistory.remove(chatHistory.size() - 1);
+                            tvResultEnglish.setText("API Error logged. Code: " + response.code());
+                            if (!chatHistory.isEmpty())
+                                chatHistory.remove(chatHistory.size() - 1);
                             return;
                         }
 
@@ -270,7 +282,8 @@ public class VoiceAssistantActivity extends AppCompatActivity {
 
                         if (!json.has("candidates") || json.getAsJsonArray("candidates").size() == 0) {
                             tvResultHindi.setText("No response received. Try again.");
-                            if (!chatHistory.isEmpty()) chatHistory.remove(chatHistory.size() - 1);
+                            if (!chatHistory.isEmpty())
+                                chatHistory.remove(chatHistory.size() - 1);
                             return;
                         }
 
@@ -293,7 +306,8 @@ public class VoiceAssistantActivity extends AppCompatActivity {
                             markwon.setMarkdown(tvResultEnglish, englishText);
 
                         } else {
-                            // Fallback: If AI fails to split, show full text in Hindi box and warn in English box
+                            // Fallback: If AI fails to split, show full text in Hindi box and warn in
+                            // English box
                             markwon.setMarkdown(tvResultHindi, answer);
                             tvResultEnglish.setText("Translation unavailable (AI skipped separator).");
                         }
@@ -301,7 +315,8 @@ public class VoiceAssistantActivity extends AppCompatActivity {
                     } catch (Exception e) {
                         tvResultHindi.setText("Error parsing response.");
                         e.printStackTrace();
-                        if (!chatHistory.isEmpty()) chatHistory.remove(chatHistory.size() - 1);
+                        if (!chatHistory.isEmpty())
+                            chatHistory.remove(chatHistory.size() - 1);
                     }
                 });
             }
